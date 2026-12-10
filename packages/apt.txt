@@ -1,0 +1,8 @@
+# List of packages to install with apt
+# One package per line
+# Lines starting with # are comments
+
+git
+curl
+wget
+build-essential
