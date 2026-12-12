@@ -1,8 +1,19 @@
-# List of packages to install with apt
+# Essential packages for Pop!_OS setup
 # One package per line
 # Lines starting with # are comments
 
+# Basic tools
 git
 curl
 wget
 build-essential
+unzip
+
+# Better terminal experience
+zsh
+htop
+tree
+ripgrep
+fd-find
+bat
+eza
