@@ -1,20 +1,26 @@
 #!/bin/bash
 
 # This is the main setup script.
-# Right now it only does very basic things.
-# We will expand it step by step.
+# It will grow step by step as we add more features.
 
 echo "======================================"
 echo "  Pop!_OS Setup - Starting bootstrap"
 echo "======================================"
 echo
 
-# Update the system first
+# 1. Update the system
 echo "→ Updating system packages..."
 sudo apt update
 sudo apt upgrade -y
+echo
+
+# 2. Install packages from the list
+echo "→ Installing packages from packages/apt.txt..."
+
+# Read the file, ignore comments and empty lines, and install
+grep -vE '^\s*#|^\s*$' packages/apt.txt | xargs sudo apt install -y
 
 echo
-echo "→ Bootstrap finished (basic version)"
-echo "  We will add more steps later."
+echo "→ Bootstrap finished"
+echo "  Basic packages have been installed."
 echo
