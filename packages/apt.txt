@@ -30,3 +30,4 @@ default-jdk
 rustup
 nodejs
 npm
+kitty
