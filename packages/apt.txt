@@ -27,3 +27,4 @@ pipx
 cmake
 gdb
 default-jdk
+rustup

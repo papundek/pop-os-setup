@@ -55,5 +55,11 @@ else
 fi
 echo
 
+# 5. Install the Rust toolchain
+echo "→ Installing Rust (stable)..."
+rustup default stable
+echo "✓ Rust installed"
+echo
+
 echo "→ Bootstrap finished successfully"
 echo
