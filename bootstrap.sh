@@ -70,5 +70,8 @@ echo "→ Installing Proton Pass and Proton Mail..."
 bash scripts/install-proton-deb.sh proton-pass https://proton.me/download/PassDesktop/linux/x64/version.json
 bash scripts/install-proton-deb.sh proton-mail https://proton.me/download/mail/linux/version.json
 echo
+echo "→ Removing unwanted packages..."
+grep -vE "^\s*#|^\s*$" packages/remove.txt | xargs sudo apt remove -y || true
+echo
 echo "→ Bootstrap finished successfully"
 echo

@@ -1,0 +1,4 @@
+# Packages to remove after a fresh install
+libreoffice*
+im-config
+fcitx5-config-qt
