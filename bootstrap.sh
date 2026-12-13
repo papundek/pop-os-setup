@@ -29,6 +29,8 @@ echo "→ Installing dotfiles..."
 # --backup=numbered keeps a copy of any existing file instead of overwriting it
 cp --backup=numbered dotfiles/zshrc "$HOME/.zshrc"
 echo "✓ zshrc installed"
+mkdir -p "$HOME/.config"
+cp dotfiles/starship.toml "$HOME/.config/starship.toml"
 echo
 
 echo "→ Bootstrap finished successfully"
