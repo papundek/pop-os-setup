@@ -2,8 +2,7 @@
 # Stop the script if any command fails
 set -e
 
-# Always run from the folder this script lives in,
-# so the relative paths below work from anywhere
+# Always run from the folder this script lives in
 cd "$(dirname "$0")"
 
 echo "======================================"
@@ -26,11 +25,34 @@ echo
 
 # 3. Install dotfiles (config files)
 echo "→ Installing dotfiles..."
-# --backup=numbered keeps a copy of any existing file instead of overwriting it
 cp --backup=numbered dotfiles/zshrc "$HOME/.zshrc"
 echo "✓ zshrc installed"
 mkdir -p "$HOME/.config"
 cp dotfiles/starship.toml "$HOME/.config/starship.toml"
+echo "✓ starship config installed"
+echo
+
+# 4. Install Nerd Fonts from packages/fonts.txt
+FONT_DIR="$HOME/.local/share/fonts/NerdFonts"
+BASE_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download"
+mkdir -p "$FONT_DIR"
+echo "→ Installing Nerd Fonts..."
+# Skip if lots of font files are already there (run FORCE_FONTS=1 ./bootstrap.sh to override)
+if [ "${FORCE_FONTS:-0}" != "1" ] && [ "$(ls "$FONT_DIR" | wc -l)" -gt 100 ]; then
+  echo "✓ Fonts already installed, skipping"
+else
+  while read -r font; do
+    echo "  - $font"
+    if curl -fsSL -o "/tmp/$font.zip" "$BASE_URL/$font.zip"; then
+      unzip -o -q "/tmp/$font.zip" -d "$FONT_DIR" || echo "  ! Could not unzip $font"
+      rm -f "/tmp/$font.zip"
+    else
+      echo "  ! Could not download $font (skipping)"
+    fi
+  done < <(grep -vE '^\s*#|^\s*$' packages/fonts.txt)
+  fc-cache -f
+  echo "✓ Fonts installed"
+fi
 echo
 
 echo "→ Bootstrap finished successfully"
