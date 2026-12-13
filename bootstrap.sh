@@ -63,5 +63,8 @@ rustup default stable
 echo "✓ Rust installed"
 echo
 
+echo "→ Installing Proton VPN..."
+bash scripts/install-proton-vpn.sh
+echo
 echo "→ Bootstrap finished successfully"
 echo
