@@ -31,3 +31,4 @@ rustup
 nodejs
 npm
 kitty
+wl-clipboard
