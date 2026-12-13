@@ -1,16 +1,86 @@
 add_newline = true
+
+format = """
+$username\
+$os\
+$directory\
+$git_branch\
+$git_status\
+$c$python$nodejs$rust$java\
+$cmd_duration\
+$line_break\
+$character"""
+
 right_format = "$time"
 
-[character]
-success_symbol = "[➜](bold green)"
-error_symbol = "[✗](bold red)"
+[username]
+show_always = true
+style_user = "bold #4da3ff"
+style_root = "bold red"
+format = "[$user]($style)"
 
-[time]
-disabled = false
-format = "[$time]($style)"
-time_format = "%H:%M"
-style = "dimmed white"
+[directory]
+style = "bold #e6b422"
+truncation_length = 8
+truncate_to_repo = false
+truncation_symbol = "…/"
+format = '[ in ](#8a8a8a)[$path]($style)[$read_only]($read_only_style)'
+
+[git_branch]
+symbol = "\ue0a0 "
+style = "bold #b48ead"
+format = '[ on ](#8a8a8a)[$symbol$branch]($style)'
+
+[git_status]
+style = "bold #e07a5f"
+format = '([ \[$all_status$ahead_behind\]]($style))'
+
+[python]
+symbol = "\ue73c "
+style = "#5b9bd5"
+format = '[ via ](#8a8a8a)[$symbol$version]($style)'
+
+[nodejs]
+symbol = "\ue718 "
+style = "#8fbf6a"
+format = '[ via ](#8a8a8a)[$symbol$version]($style)'
+
+[rust]
+symbol = "\ue7a8 "
+style = "#d9774a"
+format = '[ via ](#8a8a8a)[$symbol$version]($style)'
+
+[java]
+symbol = "\ue738 "
+style = "#d9534f"
+format = '[ via ](#8a8a8a)[$symbol$version]($style)'
+
+[c]
+symbol = "\ue61e "
+style = "#7aa2f7"
+format = '[ via ](#8a8a8a)[$symbol$version]($style)'
 
 [cmd_duration]
 min_time = 2000
-format = "took [$duration](yellow) "
+style = "#8a8a8a"
+format = '[ took ](#8a8a8a)[$duration]($style)'
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "#8a8a8a"
+format = "[\uf017 $time]($style)"
+
+[character]
+success_symbol = "[\U000F0055](bold #3fb950)"
+error_symbol = "[\U000F0055](bold red)"
+
+[os]
+disabled = false
+style = "bold #4fb5a5"
+format = '[ @ ](#8a8a8a)[$symbol]($style)'
+
+[os.symbols]
+Pop = "\uf32a"
+Ubuntu = "\uf31b"
+Linux = "\uf17c"
