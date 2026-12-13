@@ -73,8 +73,5 @@ echo
 echo "→ Removing unwanted packages..."
 grep -vE "^\s*#|^\s*$" packages/remove.txt | xargs sudo apt remove -y || true
 echo
-echo "→ Removing unwanted packages..."
-grep -vE "^\s*#|^\s*$" packages/remove.txt | xargs sudo apt remove -y || true
-echo
 echo "→ Bootstrap finished successfully"
 echo
