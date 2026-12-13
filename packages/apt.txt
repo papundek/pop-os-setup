@@ -28,3 +28,5 @@ cmake
 gdb
 default-jdk
 rustup
+nodejs
+npm
