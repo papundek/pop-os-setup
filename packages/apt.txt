@@ -19,3 +19,11 @@ bat
 eza
 
 # Prompt/nstarship
+
+# Dev tools
+python3-pip
+python3-venv
+pipx
+cmake
+gdb
+default-jdk

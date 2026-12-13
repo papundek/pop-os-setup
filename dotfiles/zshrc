@@ -10,7 +10,6 @@ setopt HIST_IGNORE_SPACE
 
 # Useful options
 setopt AUTO_CD
-setopt CORRECT
 
 # Simple aliases
 alias ll='eza -la --icons'
