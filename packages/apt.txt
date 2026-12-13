@@ -17,3 +17,5 @@ ripgrep
 fd-find
 bat
 eza
+
+# Prompt/nstarship

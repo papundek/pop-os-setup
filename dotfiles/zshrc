@@ -22,3 +22,6 @@ alias ...='cd ../..'
 
 # Prompt (simple for now)
 PROMPT='%F{cyan}%n@%m%f:%F{yellow}%~%f %# '
+
+# Starship Prompt
+eval "$(starship init zsh)"
