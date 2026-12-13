@@ -30,6 +30,8 @@ echo "✓ zshrc installed"
 mkdir -p "$HOME/.config"
 cp dotfiles/starship.toml "$HOME/.config/starship.toml"
 echo "✓ starship config installed"
+mkdir -p "$HOME/.config/kitty"
+cp dotfiles/kitty/*.conf "$HOME/.config/kitty/"
 echo
 
 # 4. Install Nerd Fonts from packages/fonts.txt
