@@ -16,7 +16,7 @@ setopt CORRECT
 alias ll='eza -la --icons'
 alias la='eza -a --icons'
 alias ls='eza --icons'
-alias cat='bat'
+alias cat='batcat'
 alias ..='cd ..'
 alias ...='cd ../..'
 

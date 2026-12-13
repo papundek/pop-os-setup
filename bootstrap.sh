@@ -1,10 +1,10 @@
 #!/bin/bash
-
 # Stop the script if any command fails
 set -e
 
-# This is the main setup script.
-# It will grow step by step as we add more features.
+# Always run from the folder this script lives in,
+# so the relative paths below work from anywhere
+cd "$(dirname "$0")"
 
 echo "======================================"
 echo "  Pop!_OS Setup - Starting bootstrap"
@@ -22,6 +22,13 @@ echo
 echo "→ Installing packages from packages/apt.txt..."
 grep -vE '^\s*#|^\s*$' packages/apt.txt | xargs sudo apt install -y
 echo "✓ Packages installed"
+echo
+
+# 3. Install dotfiles (config files)
+echo "→ Installing dotfiles..."
+# --backup=numbered keeps a copy of any existing file instead of overwriting it
+cp --backup=numbered dotfiles/zshrc "$HOME/.zshrc"
+echo "✓ zshrc installed"
 echo
 
 echo "→ Bootstrap finished successfully"
