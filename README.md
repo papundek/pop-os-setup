@@ -1,22 +1,90 @@
 # Pop!_OS Setup
 
-This repository contains everything needed to recreate my Pop!_OS desktop environment.
+My personal Pop!_OS 26.04 (COSMIC) setup. After a fresh install, one script
+restores my packages, shell, prompt, terminal, fonts, and apps.
 
-## Goal
+## Rebuild on a fresh install
 
-After a fresh installation of Pop!_OS, I should be able to run one command and get back:
+1. Install Pop!_OS 26.04 and connect to the internet.
+2. Get Git, then clone this repo:
 
-- My preferred software
-- My terminal setup
-- My development tools
-- My theming
-- My personal configurations
+   ```bash
+   sudo apt install git
+   git clone https://github.com/papundek/pop-os-setup.git
+   cd pop-os-setup
+   ```
 
-## Current Status
+   If the repo is private, install `gh` first (`sudo apt install gh`) and run
+   `gh auth login` before cloning.
 
-We are just starting. Right now this only contains the basic foundation.
+3. Run the bootstrap (asks for the sudo password; the font download is large,
+   so the first run takes a while):
 
-## How to use (later)
+   ```bash
+   ./bootstrap.sh
+   ```
 
-```bash
-./bootstrap.sh
+4. Do the manual steps below.
+
+## What the bootstrap does
+
+1. Updates the system (`apt update`, `apt upgrade`).
+2. Installs everything in `packages/apt.txt`: terminal tools (zsh, eza, bat,
+   ripgrep, fd, htop), dev tools (Python extras, cmake, gdb, JDK, Node.js,
+   npm, rustup), kitty, Starship and wl-clipboard.
+3. Copies my config files from `dotfiles/` into place.
+4. Downloads the Nerd Fonts listed in `packages/fonts.txt`.
+5. Installs the Rust toolchain (`rustup default stable`).
+6. Installs Proton VPN, Proton Pass and Proton Mail.
+7. Removes the packages listed in `packages/remove.txt`.
+
+## Repo layout
+
+| Path | What it is |
+|---|---|
+| `bootstrap.sh` | The main script |
+| `packages/apt.txt` | Packages to install, one per line |
+| `packages/fonts.txt` | Nerd Fonts to download, one per line |
+| `packages/remove.txt` | Packages to remove after a fresh install |
+| `dotfiles/zshrc` | Becomes `~/.zshrc` |
+| `dotfiles/starship.toml` | Becomes `~/.config/starship.toml` |
+| `dotfiles/kitty/` | Becomes `~/.config/kitty/` |
+| `scripts/install-proton-vpn.sh` | Adds Proton's apt repo and installs the VPN |
+| `scripts/install-proton-deb.sh` | Installs Proton Pass/Mail from Proton's own download, after checking the checksum |
+
+## Manual steps after the bootstrap
+
+- Make zsh the default shell: `chsh -s "$(which zsh)"`, then log out and in.
+- Log in to GitHub: `gh auth login`, then set the Git identity:
+  `git config --global user.name "..."` and `git config --global user.email "..."`.
+- Choose a Nerd Font in COSMIC Terminal's settings (kitty gets its font from its config).
+- Make kitty the default terminal: add a custom shortcut in COSMIC Settings
+  (Keyboard) that runs `kitty`.
+- Sign in to the Proton apps.
+- Pick a COSMIC theme in Settings > Desktop > Appearance (theme is not tracked here).
+
+## Installed by hand, not yet automated
+
+- Google Chrome (.deb)
+- The Grok and ChatGPT apps, and the Claude desktop app
+- Flatseal (Flatpak)
+
+## Things to know
+
+- **Re-running the bootstrap overwrites** `~/.config/starship.toml` and the kitty
+  config with the repo versions. Edit the copies in `dotfiles/` (or copy your
+  changes back into the repo first), then run the bootstrap.
+- `~/.zshrc` is backed up with a numbered suffix each run (`.zshrc.~1~`).
+- Ubuntu names some commands differently: `bat` is `batcat`, `fd` is `fdfind`.
+  The `cat` alias in `dotfiles/zshrc` points to `batcat`; use `\cat` for the real one.
+- `fcitx5` and `info` can't be removed, because the `pop-desktop` package depends on them.
+- Kitty's `background_blur` setting has no effect on COSMIC at the moment
+  (the compositor doesn't offer it), so only transparency works.
+- Never run `apt autoremove` without simulating it first (`sudo apt autoremove -s`).
+
+## Adding things
+
+- A package: add a line to `packages/apt.txt`.
+- A font: add its Nerd Fonts release name to `packages/fonts.txt`.
+- A package to remove: add it to `packages/remove.txt`.
+- Then commit and push.
