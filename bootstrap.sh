@@ -66,5 +66,9 @@ echo
 echo "→ Installing Proton VPN..."
 bash scripts/install-proton-vpn.sh
 echo
+echo "→ Installing Proton Pass and Proton Mail..."
+bash scripts/install-proton-deb.sh proton-pass https://proton.me/download/PassDesktop/linux/x64/version.json
+bash scripts/install-proton-deb.sh proton-mail https://proton.me/download/mail/linux/version.json
+echo
 echo "→ Bootstrap finished successfully"
 echo
