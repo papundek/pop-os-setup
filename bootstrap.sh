@@ -30,6 +30,8 @@ echo "✓ zshrc installed"
 mkdir -p "$HOME/.config"
 cp dotfiles/starship.toml "$HOME/.config/starship.toml"
 echo "✓ starship config installed"
+mkdir -p "$HOME/.config/fastfetch"
+cp dotfiles/fastfetch/config.jsonc "$HOME/.config/fastfetch/"
 mkdir -p "$HOME/.config/kitty"
 cp dotfiles/kitty/*.conf "$HOME/.config/kitty/"
 echo

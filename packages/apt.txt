@@ -33,3 +33,4 @@ kitty
 wl-clipboard
 starship
 gh
+fastfetch

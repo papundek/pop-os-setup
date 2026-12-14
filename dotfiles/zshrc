@@ -24,3 +24,8 @@ PROMPT='%F{cyan}%n@%m%f:%F{yellow}%~%f %# '
 
 # Starship Prompt
 eval "$(starship init zsh)"
+
+# Show system info when a terminal opens (interactive terminals only)
+if [[ -o interactive && -t 1 && -z "$NO_FASTFETCH" ]] && command -v fastfetch > /dev/null; then
+  fastfetch
+fi
