@@ -32,3 +32,5 @@ nodejs
 npm
 kitty
 wl-clipboard
+starship
+gh
