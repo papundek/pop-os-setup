@@ -58,8 +58,7 @@ restores my packages, shell, prompt, terminal, fonts, and apps.
 - Log in to GitHub: `gh auth login`, then set the Git identity:
   `git config --global user.name "..."` and `git config --global user.email "..."`.
 - Choose a Nerd Font in COSMIC Terminal's settings (kitty gets its font from its config).
-- Make kitty the default terminal: add a custom shortcut in COSMIC Settings
-  (Keyboard) that runs `kitty`.
+- The kitty shortcut (Super+T) is restored by the bootstrap. If it is missing after a rebuild, add it in Settings > Input Devices > Keyboard > Custom, with the command `kitty`.
 - Sign in to the Proton apps.
 - Pick a COSMIC theme in Settings > Desktop > Appearance (theme is not tracked here).
 

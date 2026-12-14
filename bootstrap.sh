@@ -32,6 +32,8 @@ cp dotfiles/starship.toml "$HOME/.config/starship.toml"
 echo "✓ starship config installed"
 mkdir -p "$HOME/.config/fastfetch"
 cp dotfiles/fastfetch/config.jsonc "$HOME/.config/fastfetch/"
+mkdir -p "$HOME/.config/cosmic/com.system76.CosmicSettings.Shortcuts/v1"
+cp -n dotfiles/cosmic/shortcuts-custom "$HOME/.config/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom"
 mkdir -p "$HOME/.config/kitty"
 cp dotfiles/kitty/*.conf "$HOME/.config/kitty/"
 echo

@@ -1,0 +1,9 @@
+{
+    (
+        modifiers: [
+            Super,
+        ],
+        key: "t",
+        description: Some("Kitty"),
+    ): Spawn("kitty"),
+}
