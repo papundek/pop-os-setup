@@ -73,5 +73,8 @@ echo
 echo "→ Removing unwanted packages..."
 grep -vE "^\s*#|^\s*$" packages/remove.txt | xargs sudo apt remove -y || true
 echo
+echo "→ Installing Claude Desktop..."
+bash scripts/install-claude-desktop.sh
+echo
 echo "→ Bootstrap finished successfully"
 echo
