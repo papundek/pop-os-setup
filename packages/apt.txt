@@ -18,7 +18,6 @@ fd-find
 bat
 eza
 
-# Prompt/nstarship
 
 # Dev tools
 python3-pip
