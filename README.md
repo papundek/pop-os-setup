@@ -36,6 +36,7 @@ restores my packages, shell, prompt, terminal, fonts, and apps.
 4. Downloads the Nerd Fonts listed in `packages/fonts.txt`.
 5. Installs the Rust toolchain (`rustup default stable`).
 6. Installs Proton VPN, Proton Pass and Proton Mail.
+7. Installs Claude Desktop (beta) from the official Anthropic apt repository.
 
 ## Repo layout
 
@@ -49,6 +50,7 @@ restores my packages, shell, prompt, terminal, fonts, and apps.
 | `dotfiles/kitty/` | Becomes `~/.config/kitty/` |
 | `scripts/install-proton-vpn.sh` | Adds Proton's apt repo and installs the VPN |
 | `scripts/install-proton-deb.sh` | Installs Proton Pass/Mail from Proton's own download, after checking the checksum |
+| `scripts/install-claude-desktop.sh` | Adds the Anthropic apt repo and installs Claude Desktop |
 
 ## Manual steps after the bootstrap
 
@@ -64,7 +66,7 @@ restores my packages, shell, prompt, terminal, fonts, and apps.
 ## Installed by hand, not yet automated
 
 - Google Chrome (.deb)
-- The Grok and ChatGPT apps, and the Claude desktop app
+- The Grok and ChatGPT apps
 - Flatseal (Flatpak)
 
 ## Things to know
