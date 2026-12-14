@@ -36,7 +36,6 @@ restores my packages, shell, prompt, terminal, fonts, and apps.
 4. Downloads the Nerd Fonts listed in `packages/fonts.txt`.
 5. Installs the Rust toolchain (`rustup default stable`).
 6. Installs Proton VPN, Proton Pass and Proton Mail.
-7. Removes the packages listed in `packages/remove.txt`.
 
 ## Repo layout
 
@@ -45,7 +44,6 @@ restores my packages, shell, prompt, terminal, fonts, and apps.
 | `bootstrap.sh` | The main script |
 | `packages/apt.txt` | Packages to install, one per line |
 | `packages/fonts.txt` | Nerd Fonts to download, one per line |
-| `packages/remove.txt` | Packages to remove after a fresh install |
 | `dotfiles/zshrc` | Becomes `~/.zshrc` |
 | `dotfiles/starship.toml` | Becomes `~/.config/starship.toml` |
 | `dotfiles/kitty/` | Becomes `~/.config/kitty/` |
@@ -86,5 +84,11 @@ restores my packages, shell, prompt, terminal, fonts, and apps.
 
 - A package: add a line to `packages/apt.txt`.
 - A font: add its Nerd Fonts release name to `packages/fonts.txt`.
-- A package to remove: add it to `packages/remove.txt`.
 - Then commit and push.
+
+## Warning: removing packages
+
+Do not remove `im-config` or `fcitx5-config-qt`. Removing them broke login on this
+machine twice (an error about `/usr/share/im-config/initializer` at boot). The bootstrap
+deliberately has no removal step. Simulating a removal with `apt remove -s` does not catch
+this kind of problem, so reboot after any removal before trusting it.

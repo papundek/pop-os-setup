@@ -1,2 +1,0 @@
-# Packages to remove after a fresh install
-libreoffice*
