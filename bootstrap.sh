@@ -76,11 +76,5 @@ echo
 echo "→ Installing Claude Desktop..."
 bash scripts/install-claude-desktop.sh
 echo
-echo "→ Installing Claude Desktop..."
-bash scripts/install-claude-desktop.sh
-echo
-echo "→ Installing Claude Desktop..."
-bash scripts/install-claude-desktop.sh
-echo
 echo "→ Bootstrap finished successfully"
 echo
