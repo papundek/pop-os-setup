@@ -93,3 +93,7 @@ Do not remove `im-config` or `fcitx5-config-qt`. Removing them broke login on th
 machine twice (an error about `/usr/share/im-config/initializer` at boot). The bootstrap
 deliberately has no removal step. Simulating a removal with `apt remove -s` does not catch
 this kind of problem, so reboot after any removal before trusting it.
+
+## Tested
+
+The bootstrap was run on a clean Pop!_OS 26.04 install in a virtual machine on 2026-12-16.
